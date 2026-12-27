@@ -5,7 +5,7 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q IPanalyzeriOS.zip && brew install xcodegen
+      - run: unzip -q IP_analyzer_iOS.zip && brew install xcodegen
       - run: |
           cd ip-analyzer-ios
           xcodegen
