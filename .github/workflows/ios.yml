@@ -1,0 +1,19 @@
+name: Build iOS IPA
+on: [push, workflow_dispatch]
+jobs:
+  ipa:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q IP_analyzer_iOS.zip && brew install xcodegen
+      - run: |
+          cd ip-analyzer-ios
+          xcodegen
+          xcodebuild -project IPAnalyzer.xcodeproj -scheme IPAnalyzer -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/IPAnalyzer.app Payload/
+          zip -qr ../IPAnalyzer.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IPAnalyzer-ipa
+          path: IPAnalyzer.ipa
